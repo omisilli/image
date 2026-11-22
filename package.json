@@ -1,6 +1,6 @@
 {
     "name": "@plusguard/image",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "Image state for React/Next and static sites: grey placeholder until loaded, fade-in, no broken-image icon. Works alongside next/image and native lazy loading. Zero dependencies. CSS included.",
     "type": "module",
     "main": "./dist/index.js",
@@ -14,6 +14,7 @@
     "scripts": {
         "build": "npx -p typescript tsc index.ts --outDir dist --declaration --target es2020 --module es2020 --lib dom,es2020 --strict"
     },
+    "publishConfig": { "access": "public" },
     "license": "MIT",
     "author": "PlusGuard",
     "repository": { "type": "git", "url": "git+https://github.com/omisilli/image.git" },

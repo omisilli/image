@@ -12,7 +12,7 @@ you ask for it — and no broken-image icon when it fails. One script, one style
 ```
 
 ```sh
-npm install github:omisilli/image#v2.0.0
+npm install @plusguard/image
 ```
 
 ```ts
@@ -34,16 +34,16 @@ Load both halves straight from jsDelivr — no install, and the page works
 when opened by double-clicking:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/omisilli/image@v2.0.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/image@2.0.1/index.css" />
 
 <script type="module">
-    import { initImage } from "https://cdn.jsdelivr.net/gh/omisilli/image@v2.0.0/dist/index.js";
+    import { initImage } from "https://cdn.jsdelivr.net/npm/@plusguard/image@2.0.1/dist/index.js";
 
     initImage();
 </script>
 ```
 
-Pin the version (`@v2.0.0`) on a live site. A pinned URL never changes;
+Pin the version (`@2.0.1`) on a live site. A pinned URL never changes;
 `@1` follows the newest 1.x release.
 
 ## Who does what
