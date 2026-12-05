@@ -66,6 +66,10 @@
                    keeps its ratio, the image fills it and is cropped to fit. --- */
             .box {
                 aspect-ratio: 3 / 2;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
                 overflow: hidden;
                 border-radius: 0.7rem;
             }
@@ -159,13 +163,27 @@
                 background: var(--surface);
                 margin-top: 1.25rem;
             }
+            /* A wide one: the box keeps the shape (3:2, the pictures'
+               own), the picture fills it — and a <picture> steps aside,
+               so its <img> is the box's child. */
             .wide {
                 margin-top: 1.25rem;
                 max-width: 40rem;
+                aspect-ratio: 3 / 2;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+                border-radius: 0.7rem;
+            }
+            .wide picture {
+                display: contents;
             }
             .wide img {
                 width: 100%;
-                border-radius: 0.7rem;
+                height: 100%;
+                object-fit: cover;
             }
             .spacer {
                 height: 120vh;

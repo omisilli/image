@@ -17,7 +17,7 @@ export function Images() {
      import Image from "next/image";
      import horse from "./horse.jpg";
 
-     <div data-pg-image-frame className="aspect-[3/2] overflow-hidden rounded-lg">
+     <div data-pg-image-frame className="aspect-[3/2] flex flex-col items-center justify-center overflow-hidden rounded-lg">
          <Image data-pg-image suppressHydrationWarning src={horse} alt="…"
                 sizes="(width >= 64rem) 33vw, 100vw" className="h-full w-full object-cover" />
      </div>
@@ -34,7 +34,7 @@ export function Example() {
                 {/* Framed: grey on the frame, the image shows whole once loaded.
                     data-pg-image-fade="" fades it in (400ms, or --pg-image-fade);
                     a value is its own, in ms. Leave it out for no fade. */}
-                <div data-pg-image-frame className="aspect-[3/2] overflow-hidden rounded-lg">
+                <div data-pg-image-frame className="aspect-[3/2] flex flex-col items-center justify-center overflow-hidden rounded-lg">
                     <img
                         data-pg-image
                         suppressHydrationWarning
@@ -48,21 +48,24 @@ export function Example() {
                 </div>
 
                 {/* No frame: grey on the image itself until it is there. Lazy:
-                    the browser fetches it when it comes near. */}
-                <img
-                    data-pg-image
-                    suppressHydrationWarning
-                    loading="lazy"
-                    src="/images/horse-02.jpg"
-                    width={800}
-                    height={533}
-                    alt="A horse under a cloudy sky"
-                    className="aspect-[3/2] w-full rounded-lg object-cover"
-                />
+                    the browser fetches it when it comes near. A plain box all
+                    the same — it has the shape, the image fills it. */}
+                <div className="aspect-[3/2] flex flex-col items-center justify-center overflow-hidden rounded-lg">
+                    <img
+                        data-pg-image
+                        suppressHydrationWarning
+                        loading="lazy"
+                        src="/images/horse-02.jpg"
+                        width={800}
+                        height={533}
+                        alt="A horse under a cloudy sky"
+                        className="h-full w-full object-cover"
+                    />
+                </div>
 
                 {/* Failed: stays a grey box, no broken-image icon. Style it further
                     through the state, e.g. data-[pg-image-state=error]:… */}
-                <div data-pg-image-frame className="aspect-[3/2] overflow-hidden rounded-lg">
+                <div data-pg-image-frame className="aspect-[3/2] flex flex-col items-center justify-center overflow-hidden rounded-lg">
                     <img
                         data-pg-image
                         suppressHydrationWarning

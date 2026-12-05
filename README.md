@@ -258,7 +258,7 @@ through next/image — it can stay in a Server Component, no `onLoad` or
 import Image from "next/image";
 import horse from "./horse.jpg";
 
-<div data-pg-image-frame className="aspect-[3/2] overflow-hidden">
+<div data-pg-image-frame className="aspect-[3/2] flex flex-col items-center justify-center overflow-hidden">
     <Image data-pg-image suppressHydrationWarning src={horse} alt="…"
            sizes="(width >= 64rem) 33vw, 100vw" className="h-full w-full object-cover" />
 </div>
