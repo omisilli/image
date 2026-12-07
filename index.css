@@ -1,7 +1,7 @@
 /*
  * image — the CSS half: a grey ground until the image is there, a framed
  * image shown whole once loaded (faded in where asked for), and the grey
- * kept when it fails.
+ * kept when it fails. At the end, the pg-imageGroup box.
  *
  * Variables, set anywhere above the image:
  *   --pg-image-placeholder   the ground. Default: a half-tone grey at 15%
@@ -53,4 +53,52 @@
     [data-pg-image-frame] [data-pg-image-fade] {
         transition: opacity var(--pg-image-fade, 400ms) ease;
     }
+}
+
+/*
+ * The box — pg-imageGroup. Every picture, video and icon sits in one: its
+ * size and shape (a fixed height, an aspect-ratio) on the box, what is
+ * inside filling it. A rule across the PlusGuard packages, kept here so a
+ * site has it once; the packages draw their own boxes and do not need this.
+ *
+ *   <div class="pg-imageGroup" style="height: 40px; aspect-ratio: 16 / 9">
+ *       <img src="…" alt="…" />
+ *   </div>
+ *
+ * An image, a video, a canvas or a frame fills the box; a <picture> steps
+ * aside, so its <img> does. An SVG icon keeps its own size — the height on
+ * the <svg> — and the box is as big as it is.
+ *
+ * Why a box: an image on its own sits on the text's baseline (a few pixels
+ * under it), and in Safari an image with height: 100% inside an
+ * aspect-ratio box can stretch the box.
+ *
+ * Variable:
+ *   --pg-image-fit   how a picture or video fills a box of another shape.
+ *                    Default cover; contain for a logo.
+ */
+.pg-imageGroup {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.pg-imageGroup > picture {
+    display: contents;
+}
+/* The class's weight: over a site's img { height: auto }. */
+.pg-imageGroup > :is(img, video, canvas, iframe),
+.pg-imageGroup > picture > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+/* No weight at all: a package's or a site's own object-fit wins. */
+:where(.pg-imageGroup > :is(img, video), .pg-imageGroup > picture > img) {
+    object-fit: var(--pg-image-fit, cover);
+}
+.pg-imageGroup > svg {
+    flex: none;
+    display: block;
 }

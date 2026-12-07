@@ -6,7 +6,7 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>image — example</title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/image@2.0.2/index.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/image@2.1.0/index.css" />
         <style>
             :root {
                 --bg: #f6f6f4;
@@ -62,21 +62,12 @@
                 color: transparent;
             }
 
-            /* --- The box: what padding-bottom: 56.25% used to do. The frame
-                   keeps its ratio, the image fills it and is cropped to fit. --- */
+            /* --- The box: what padding-bottom: 56.25% used to do. Each is a
+                   pg-imageGroup — the package lays it out; here only its shape:
+                   the image fills it and is cropped to fit. --- */
             .box {
                 aspect-ratio: 3 / 2;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                overflow: hidden;
                 border-radius: 0.7rem;
-            }
-            .box img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
             }
 
             /* --- Page --- */
@@ -107,7 +98,7 @@
                 margin-top: 0.5rem;
             }
             /* Text that follows a slider, a panel or an image. */
-            section > :is(.grid, .slider, details, .wide) + p {
+            section > :is(.grid, .slider, details, .wide, .boxes) + p {
                 margin-top: 1.25rem;
             }
             .grid {
@@ -164,26 +155,38 @@
                 margin-top: 1.25rem;
             }
             /* A wide one: the box keeps the shape (3:2, the pictures'
-               own), the picture fills it — and a <picture> steps aside,
-               so its <img> is the box's child. */
+               own), the picture fills it — pg-imageGroup sets a <picture>
+               aside, so its <img> is what fills the box. */
             .wide {
                 margin-top: 1.25rem;
                 max-width: 40rem;
                 aspect-ratio: 3 / 2;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                overflow: hidden;
                 border-radius: 0.7rem;
             }
-            .wide picture {
-                display: contents;
+            /* The box section: a row of boxes of their own shapes. */
+            .boxes {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: flex-end;
+                gap: 1.5rem;
+                margin-top: 1.25rem;
             }
-            .wide img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
+            .boxes .photo {
+                height: 8rem;
+                aspect-ratio: 1;
+                border-radius: 0.7rem;
+            }
+            .boxes .logo {
+                height: 8rem;
+                aspect-ratio: 16 / 9;
+                border: 1px solid var(--line);
+                border-radius: 0.7rem;
+                --pg-image-fit: contain;
+            }
+            .boxes .icon svg {
+                height: 40px;
+                width: auto;
+                color: var(--fg);
             }
             .spacer {
                 height: 120vh;
@@ -257,6 +260,42 @@
             </header>
 
             <section>
+                <h2>The box — pg-imageGroup</h2>
+                <p>
+                    Every picture, video and icon sits in a box: its size and shape — a fixed
+                    height, an <code>aspect-ratio</code> — on the box, what is inside filling it.
+                    On its own an image sits on the text's baseline, a few pixels under it, and
+                    in Safari an image at <code>height: 100%</code> can stretch an
+                    <code>aspect-ratio</code> box. A rule across the PlusGuard packages; this
+                    stylesheet gives the class its layout, so a site has it once.
+                </p>
+                <div class="boxes">
+                    <figure>
+                        <div class="photo pg-imageGroup">
+                            <img src="images/horse-03.jpg" width="800" height="533" alt="A horse" />
+                        </div>
+                        <figcaption><b>A photo</b> · cropped to a square</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="logo pg-imageGroup">
+                            <img src="images/horse-04.jpg" width="800" height="533" alt="A horse, whole" />
+                        </div>
+                        <figcaption><b>Whole</b> · <code>--pg-image-fit: contain</code></figcaption>
+                    </figure>
+                    <figure>
+                        <div class="icon pg-imageGroup">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" /></svg>
+                        </div>
+                        <figcaption><b>An icon</b> · its height on the svg</figcaption>
+                    </figure>
+                </div>
+                <p>
+                    Put <code>data-pg-image-frame</code> on the same box for the grey and the
+                    showing-when-loaded below: one is the layout, the other the loading.
+                </p>
+            </section>
+
+            <section>
                 <h2>Framed and not</h2>
                 <p>
                     In a <code>data-pg-image-frame</code> the grey sits on the frame and the
@@ -267,25 +306,25 @@
                 </p>
                 <div class="grid">
                     <figure>
-                        <div class="box" data-pg-image-frame>
+                        <div class="box pg-imageGroup" data-pg-image-frame>
                             <img data-pg-image src="images/horse-01.jpg" width="800" height="533" alt="A white horse running" />
                         </div>
                         <figcaption><b>Framed</b> · whole, once loaded</figcaption>
                     </figure>
                     <figure>
-                        <div class="box">
+                        <div class="box pg-imageGroup">
                             <img data-pg-image src="images/horse-02.jpg" width="800" height="533" alt="A horse under a cloudy sky" />
                         </div>
                         <figcaption><b>No frame</b> · grey underneath</figcaption>
                     </figure>
                     <figure>
-                        <div class="box" data-pg-image-frame>
+                        <div class="box pg-imageGroup" data-pg-image-frame>
                             <img data-pg-image src="images/missing.jpg" width="800" height="533" alt="A file that is not there" />
                         </div>
                         <figcaption><b>Framed</b> · missing file</figcaption>
                     </figure>
                     <figure>
-                        <div class="box">
+                        <div class="box pg-imageGroup">
                             <img data-pg-image src="https://example.invalid/horse.jpg" width="800" height="533" alt="An address that does not resolve" />
                         </div>
                         <figcaption><b>No frame</b> · broken address</figcaption>
@@ -304,19 +343,19 @@
                 <button type="button" id="replay">Load them again</button>
                 <div class="grid" id="fades">
                     <figure>
-                        <div class="box" data-pg-image-frame>
+                        <div class="box pg-imageGroup" data-pg-image-frame>
                             <img data-pg-image src="images/horse-05.jpg" width="800" height="533" alt="" />
                         </div>
                         <figcaption>Framed, not set · at once, like YouTube · recommended</figcaption>
                     </figure>
                     <figure>
-                        <div class="box" data-pg-image-frame>
+                        <div class="box pg-imageGroup" data-pg-image-frame>
                             <img data-pg-image data-pg-image-fade src="images/horse-06.jpg" width="800" height="533" alt="" />
                         </div>
                         <figcaption><code>data-pg-image-fade</code> · 400ms</figcaption>
                     </figure>
                     <figure>
-                        <div class="box" data-pg-image-frame>
+                        <div class="box pg-imageGroup" data-pg-image-frame>
                             <img data-pg-image data-pg-image-fade="1200" src="images/horse-07.jpg" width="800" height="533" alt="" />
                         </div>
                         <figcaption><code>data-pg-image-fade="1200"</code> · slow</figcaption>
@@ -343,7 +382,7 @@
                     screen's pixel density. Narrow the window, or open it on a phone, and
                     reload.
                 </p>
-                <div class="wide" data-pg-image-frame>
+                <div class="wide pg-imageGroup" data-pg-image-frame>
                     <img
                         data-pg-image
                         src="images/dinosaur-1000.jpg"
@@ -369,7 +408,7 @@
                     <code>height</code> too, or the page jumps as the image arrives. The image
                     attributes go on the <code>&lt;img&gt;</code>.
                 </p>
-                <div class="wide" data-pg-image-frame>
+                <div class="wide pg-imageGroup" data-pg-image-frame>
                     <picture>
                         <source media="(width >= 48rem)" srcset="images/city-1000.jpg" width="1000" height="700" />
                         <source media="(width >= 36rem)" srcset="images/snake-1000.jpg" width="1000" height="667" />
@@ -381,7 +420,7 @@
                     the <code>&lt;img&gt;</code>'s own <code>src</code>, so image clears the
                     sources and the grey stays, as with a plain image.
                 </p>
-                <div class="wide" data-pg-image-frame>
+                <div class="wide pg-imageGroup" data-pg-image-frame>
                     <picture>
                         <source srcset="images/missing.webp" type="image/webp" />
                         <img data-pg-image src="images/missing.jpg" width="1000" height="667" alt="A picture whose files are not there" />
@@ -397,14 +436,14 @@
                     well ahead, so on a wide screen most load at once.
                 </p>
                 <div class="slider">
-                    <div class="box" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-03.jpg" width="800" height="533" alt="" /></div>
-                    <div class="box" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-04.jpg" width="800" height="533" alt="" /></div>
-                    <div class="box" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-05.jpg" width="800" height="533" alt="" /></div>
-                    <div class="box" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-06.jpg" width="800" height="533" alt="" /></div>
-                    <div class="box" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-07.jpg" width="800" height="533" alt="" /></div>
-                    <div class="box" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-08.jpg" width="800" height="533" alt="" /></div>
-                    <div class="box" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-09.jpg" width="800" height="533" alt="" /></div>
-                    <div class="box" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-10.jpg" width="800" height="533" alt="" /></div>
+                    <div class="box pg-imageGroup" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-03.jpg" width="800" height="533" alt="" /></div>
+                    <div class="box pg-imageGroup" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-04.jpg" width="800" height="533" alt="" /></div>
+                    <div class="box pg-imageGroup" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-05.jpg" width="800" height="533" alt="" /></div>
+                    <div class="box pg-imageGroup" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-06.jpg" width="800" height="533" alt="" /></div>
+                    <div class="box pg-imageGroup" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-07.jpg" width="800" height="533" alt="" /></div>
+                    <div class="box pg-imageGroup" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-08.jpg" width="800" height="533" alt="" /></div>
+                    <div class="box pg-imageGroup" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-09.jpg" width="800" height="533" alt="" /></div>
+                    <div class="box pg-imageGroup" data-pg-image-frame><img data-pg-image loading="lazy" src="images/horse-10.jpg" width="800" height="533" alt="" /></div>
                 </div>
                 <p>
                     Inside something closed it waits until that opens — the old
@@ -412,7 +451,7 @@
                 </p>
                 <details>
                     <summary>Open to load the image</summary>
-                    <div class="box" data-pg-image-frame>
+                    <div class="box pg-imageGroup" data-pg-image-frame>
                         <img data-pg-image loading="lazy" src="images/horse-11.jpg" width="800" height="533" alt="A white horse lying in the grass" />
                     </div>
                 </details>
@@ -429,7 +468,7 @@
                 <h2>Below the fold</h2>
                 <div class="grid">
                     <figure>
-                        <div class="box" data-pg-image-frame>
+                        <div class="box pg-imageGroup" data-pg-image-frame>
                             <img data-pg-image loading="lazy" src="images/horse-12.jpg" width="800" height="533" alt="Two horses in a field at sunset" />
                         </div>
                         <figcaption>Fetched only once you scrolled near — not when the page opened</figcaption>
@@ -454,7 +493,7 @@
         </main>
 
         <script type="module">
-            import { initImage } from "https://cdn.jsdelivr.net/npm/@plusguard/image@2.0.2/dist/index.js";
+            import { initImage } from "https://cdn.jsdelivr.net/npm/@plusguard/image@2.1.0/dist/index.js";
 
             initImage();
 
@@ -475,7 +514,7 @@
                 const n = String((count++ % 12) + 1).padStart(2, "0");
                 const figure = document.createElement("figure");
                 figure.innerHTML = `
-                    <div class="box" data-pg-image-frame>
+                    <div class="box pg-imageGroup" data-pg-image-frame>
                         <img data-pg-image data-pg-image-fade src="images/horse-${n}.jpg" width="800" height="533" alt="" />
                     </div>
                     <figcaption>Added · fades in · horse-${n}.jpg</figcaption>`;

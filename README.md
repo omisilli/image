@@ -2,12 +2,13 @@
 
 What neither the browser nor next/image does for an image: a grey ground
 until it is there, a framed image shown whole once loaded — faded in where
-you ask for it — and no broken-image icon when it fails. One script, one stylesheet, no dependencies, framework-agnostic.
+you ask for it — and no broken-image icon when it fails. With it, the box
+every picture, video and icon sits in: `pg-imageGroup`. One script, one
+stylesheet, no dependencies, framework-agnostic.
 
 ```html
-<div data-pg-image-frame style="aspect-ratio: 3 / 2; overflow: hidden">
-    <img data-pg-image loading="lazy" src="horse.jpg" width="800" height="533" alt="…"
-         style="width: 100%; height: 100%; object-fit: cover" />
+<div class="pg-imageGroup" data-pg-image-frame style="aspect-ratio: 3 / 2">
+    <img data-pg-image loading="lazy" src="horse.jpg" width="800" height="533" alt="…" />
 </div>
 ```
 
@@ -34,17 +35,53 @@ Load both halves straight from jsDelivr — no install, and the page works
 when opened by double-clicking:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/image@2.0.2/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/image@2.1.0/index.css" />
 
 <script type="module">
-    import { initImage } from "https://cdn.jsdelivr.net/npm/@plusguard/image@2.0.2/dist/index.js";
+    import { initImage } from "https://cdn.jsdelivr.net/npm/@plusguard/image@2.1.0/dist/index.js";
 
     initImage();
 </script>
 ```
 
-Pin the version (`@2.0.1`) on a live site. A pinned URL never changes;
-`@1` follows the newest 1.x release.
+Pin the version (`@2.1.0`) on a live site. A pinned URL never changes;
+`@2` follows the newest 2.x release.
+
+## The box: pg-imageGroup
+
+Every picture, video and icon sits in a box — a rule across the PlusGuard
+packages. The size and the shape go on the box: a fixed height, an
+`aspect-ratio`. What is inside fills it.
+
+```html
+<div class="pg-imageGroup" style="height: 40px; aspect-ratio: 16 / 9">
+    <img src="logo.png" alt="…" />
+</div>
+
+<div class="pg-imageGroup">
+    <svg style="height: 40px; width: auto" …></svg>
+</div>
+```
+
+- **An image, a video, a canvas, an iframe** fills the box: `width` and
+  `height` 100%, `object-fit: cover` — `--pg-image-fit: contain` on the
+  box for a whole one, a logo. A site's or a package's own `object-fit`
+  wins over the box's; its `img { height: auto }` does not.
+- **A `<picture>`** steps aside (`display: contents`): its `<img>` fills
+  the box.
+- **An SVG icon** keeps its own size — the height on the `<svg>` — and the
+  box is as big as it is.
+- **Why:** an image on its own sits on the text's baseline, a few pixels
+  under it; in Safari an image at `height: 100%` can stretch an
+  `aspect-ratio` box. In the box, neither happens.
+- **With the loading:** `data-pg-image-frame` on the same box adds the
+  grey and the showing-when-loaded below — one is the layout, the other
+  the loading. Either works alone.
+
+The packages draw their own boxes and do not need this stylesheet; it is
+here so a site has the box once. In Tailwind, the same: `flex flex-col
+items-center justify-center overflow-hidden`, and `h-full w-full
+object-cover` on the image.
 
 ## Who does what
 
@@ -105,7 +142,7 @@ page whose content comes in the HTML (server-rendered, static) has no step
 | File              | For                                                              |
 | ----------------- | ---------------------------------------------------------------- |
 | `index.ts`        | TypeScript source — import it directly in a TS / bundler project |
-| `index.css`       | The CSS half: the grey ground, hiding until loaded, the fade     |
+| `index.css`       | The CSS half: the grey ground, hiding until loaded, the fade, the `pg-imageGroup` box |
 | `dist/index.js`   | Compiled ES module — plain HTML, no build step                   |
 | `dist/index.d.ts` | Types for `dist/index.js`                                        |
 
@@ -180,6 +217,7 @@ fade. With reduced motion asked for, framed images appear without fading.
 | ------------------------ | --------------------------- | ------------------------------------------ |
 | `--pg-image-placeholder` | `rgb(127 127 127 / 0.15)`   | The ground — suits light and dark themes   |
 | `--pg-image-fade`        | `400ms`                     | The fade of a bare `data-pg-image-fade`    |
+| `--pg-image-fit`         | `cover`                     | How a picture fills a `pg-imageGroup` box  |
 
 Set them anywhere above the image — on `:root` for the whole site, on a
 section for its images. A value on `data-pg-image-fade` wins over
@@ -195,9 +233,8 @@ share of transparent is transparent.
 `padding-bottom: 56.25%` used to do:
 
 ```html
-<div data-pg-image-frame style="aspect-ratio: 16 / 9; overflow: hidden">
-    <img data-pg-image src="a.jpg" width="1600" height="900" alt="…"
-         style="width: 100%; height: 100%; object-fit: cover" />
+<div class="pg-imageGroup" data-pg-image-frame style="aspect-ratio: 16 / 9">
+    <img data-pg-image src="a.jpg" width="1600" height="900" alt="…" />
 </div>
 ```
 
@@ -222,7 +259,7 @@ browsers that do not.
 The image's attributes stay on the `<img>`:
 
 ```html
-<div data-pg-image-frame>
+<div class="pg-imageGroup" data-pg-image-frame>
     <picture>
         <source media="(width >= 48rem)" srcset="wide.jpg" width="1600" height="900" />
         <img data-pg-image src="tall.jpg" width="800" height="1000" alt="…" />
@@ -258,9 +295,9 @@ through next/image — it can stay in a Server Component, no `onLoad` or
 import Image from "next/image";
 import horse from "./horse.jpg";
 
-<div data-pg-image-frame className="aspect-[3/2] flex flex-col items-center justify-center overflow-hidden">
+<div data-pg-image-frame className="pg-imageGroup aspect-[3/2]">
     <Image data-pg-image suppressHydrationWarning src={horse} alt="…"
-           sizes="(width >= 64rem) 33vw, 100vw" className="h-full w-full object-cover" />
+           sizes="(width >= 64rem) 33vw, 100vw" />
 </div>
 ```
 
