@@ -314,6 +314,7 @@ breaks, and production says nothing — but `suppressHydrationWarning`
 keeps the console clean. next/image passes it on to its `<img>`. The
 stories package asks the same of its buttons, for the same reason.
 
-See [`examples/react/Example.tsx`](examples/react/Example.tsx). A plain HTML
-version, with every case above, is in
-[`examples/static/index.html`](examples/static/index.html).
+See [`examples/react/Example.tsx`](examples/react/Example.tsx): the same page
+as the static example, every case above, section by section — "Load them
+again" gives the images new keys, the added ones are React state. The
+plain HTML version is [`examples/static/index.html`](examples/static/index.html).
