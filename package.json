@@ -1,6 +1,6 @@
 {
     "name": "@plusguard/image",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "description": "Image state for React/Next and static sites: grey placeholder until loaded, fade-in, no broken-image icon. Works alongside next/image and native lazy loading. The pg-imageGroup box every picture, video and icon sits in. Zero dependencies. CSS included.",
     "type": "module",
     "main": "./dist/index.js",

@@ -35,10 +35,10 @@ Load both halves straight from jsDelivr — no install, and the page works
 when opened by double-clicking:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/image@2.1.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/image@2.1.1/index.css" />
 
 <script type="module">
-    import { initImage } from "https://cdn.jsdelivr.net/npm/@plusguard/image@2.1.0/dist/index.js";
+    import { initImage } from "https://cdn.jsdelivr.net/npm/@plusguard/image@2.1.1/dist/index.js";
 
     initImage();
 </script>
